@@ -1,0 +1,14 @@
+name: Deploy
+
+# main only. main is production, and the box's checkout of this app tracks
+# main, so this trigger and that checkout are the same decision stated twice.
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    uses: cg1618-apps/platform/.github/workflows/deploy-app.yml@main
+    with:
+      app: health
